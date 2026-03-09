@@ -215,6 +215,79 @@ docker logs nodejs-server
 docker-compose up -d --build
 ```
 
+## Docker Command Reference
+
+Below is a convenience list of common Docker operations you may use during development or deployment:
+
+```bash
+# build image from Dockerfile in current directory
+docker build -t nodejs-docker-server .
+
+# run container interactively (attach shell)
+docker run -it --rm -p 3000:3000 --name nodejs-server nodejs-docker-server sh
+
+# run container in detached mode
+docker run -d -p 3000:3000 --name nodejs-server nodejs-docker-server
+
+# view running containers
+docker ps
+
+# view all containers (including stopped)
+docker ps -a
+
+# stop a running container
+docker stop nodejs-server
+
+# remove a container
+docker rm nodejs-server
+
+# remove an image
+docker rmi nodejs-docker-server
+
+# see container logs
+docker logs nodejs-server
+
+# exec command inside a running container
+docker exec -it nodejs-server sh
+
+# copy files from container to host
+docker cp nodejs-server:/app/log.txt ./
+
+# build and tag for push
+docker build -t yourusername/nodejs-docker-server:latest .
+
+# login to Docker registry
+docker login
+
+# push image to Docker Hub
+docker push yourusername/nodejs-docker-server:latest
+
+# pull image from registry
+docker pull yourusername/nodejs-docker-server:latest
+
+# prune unused images and containers
+docker system prune -a
+```
+
+Additional compose commands:
+
+```bash
+# start services defined in docker-compose.yml
+docker-compose up -d
+
+# rebuild services
+docker-compose up -d --build
+
+# stop and remove containers
+docker-compose down
+
+# view compose logs
+docker-compose logs -f
+
+# run one-off command
+docker-compose run --rm nodejs-server sh
+```
+
 ## Performance Tips
 
 - Image uses Alpine Linux for minimal size
